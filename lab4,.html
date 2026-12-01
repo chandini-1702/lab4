@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Campus Dashboard</title>
+<style>
+:root {
+  --bg: #f6f7f3;
+  --card: #ffffff;
+  --text: #1b2a2f;
+  --muted: #5b6b70;
+  --line: #dde3de;
+  --primary: #0f766e;
+  --accent: #d97706;
+  --radius: 12px;
+}
+[data-theme="dark"] {
+  --bg: #0f1a1c;
+  --card: #17272a;
+  --text: #e8efee;
+  --muted: #9db0b3;
+  --line: #28403f;
+  --primary: #5eead4;
+  --accent: #fbbf24;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+  transition: background .4s, color .4s;
+}
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; }
+
+/* ---------- Header and navigation ---------- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--line);
+}
+header h2 { margin: 0; font-size: 1.3rem; }
+button {
+  background: var(--primary);
+  color: var(--bg);
+  border: 0;
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 8px;
+}
+button:hover { filter: brightness(1.1); }
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 24px;
+  border-bottom: 1px solid var(--line);
+}
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+nav a:hover { background: var(--card); }
+nav a[aria-current="page"] { background: var(--primary); color: var(--bg); font-weight: 600; }
+
+/* ---------- Main content ---------- */
+main { max-width: 1000px; margin: 0 auto; padding: 32px 24px 48px; }
+.intro h1 { margin: 0 0 6px; font-size: clamp(1.6rem, 4vw, 2.3rem); }
+.intro p { margin: 0 0 28px; color: var(--muted); max-width: 60ch; }
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  container-type: inline-size;
+}
+.card {
+  background: var(--card);
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: transform .3s, box-shadow .3s;
+  animation: show .6s both;
+}
+.card:nth-child(2) { animation-delay: .08s; }
+.card:nth-child(3) { animation-delay: .16s; }
+.card:nth-child(4) { animation-delay: .24s; }
+.card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0, 0, 0, .12); }
+.card:has(h3) { border-left: 4px solid var(--primary); }
+.card h3 { margin: 0 0 6px; font-size: 1.1rem; }
+.card p { margin: 0 0 14px; color: var(--muted); }
+.card .count { color: var(--accent); font-weight: 700; }
+.card a { color: var(--primary); font-weight: 600; }
+
+@container (max-width: 400px) {
+  .card { padding: 10px; }
+  .card p { margin-bottom: 8px; }
+}
+@keyframes show {
+  from { opacity: 0; transform: translateY(15px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+@media (max-width: 480px) {
+  header, nav { padding-left: 14px; padding-right: 14px; }
+  main { padding: 24px 14px 36px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h2>Smart Campus</h2>
+  <button id="themeBtn" onclick="toggleTheme()" aria-pressed="false">🌙 Dark mode</button>
+</header>
+
+<nav aria-label="Main">
+  <a href="#" aria-current="page">Home</a>
+  <a href="#">Events</a>
+  <a href="#">Clubs</a>
+  <a href="#">Services</a>
+</nav>
+
+<main>
+  <section class="intro">
+    <h1>Welcome back</h1>
+    <p>Everything happening on campus today: events, clubs, notices and services in one place.</p>
+  </section>
+
+  <h2>Dashboard</h2>
+  <div class="container">
+    <div class="card"><h3>📅 Campus Events</h3><p><span class="count">6</span> upcoming this week</p><a href="#">View events</a></div>
+    <div class="card"><h3>🎓 Student Clubs</h3><p><span class="count">18</span> clubs to explore</p><a href="#">Browse clubs</a></div>
+    <div class="card"><h3>📢 Announcements</h3><p><span class="count">3</span> new updates</p><a href="#">Read updates</a></div>
+    <div class="card"><h3>🏫 Campus Services</h3><p><span class="count">9</span> services available</p><a href="#">See services</a></div>
+  </div>
+</main>
+
+<script>
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  var btn = document.getElementById("themeBtn");
+  btn.textContent = theme === "dark" ? "☀️ Light mode" : "🌙 Dark mode";
+  btn.setAttribute("aria-pressed", theme === "dark");
+}
+function toggleTheme() {
+  var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(next);
+  try { localStorage.setItem("theme", next); } catch (e) {}
+}
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem("theme"); } catch (e) {}
+  var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  applyTheme(saved || (prefersDark ? "dark" : "light"));
+})();
+</script>
+
+</body>
+</html>
